@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Cart</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #667eea;
+  color: white;
+}
+
+.cart-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s;
+}
+
+.cart-img:hover {
+  transform: scale(1.1);
+}
+
+.qty-input {
+  width: 60px;
+  padding: 5px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.qty-input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 5px rgba(102,126,234,0.5);
+  outline: none;
+}
+
+.remove-btn {
+  padding: 5px 10px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.remove-btn:hover {
+  background: darkred;
+  transform: scale(1.1);
+}
+
+.summary {
+  margin-top: 20px;
+  text-align: right;
+  font-size: 18px;
+  font-weight: bold;
+  transition: all 0.5s;
+}
+
+.checkout-btn, .home-btn {
+  padding: 12px 25px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  color: white;
+  transition: transform 0.3s;
+}
+
+.checkout-btn {
+  background: #28a745;
+}
+
+.checkout-btn:hover {
+  transform: scale(1.05);
+  background: #218838;
+}
+
+.home-btn {
+  background: #667eea;
+  margin-left: 10px;
+}
+
+.home-btn:hover {
+  transform: scale(1.05);
+  background: #5a67d8;
+}
+
+/* Slide-in animation for table rows */
+tr {
+  opacity: 0;
+  transform: translateX(-50px);
+  animation: slideIn 0.5s forwards;
+}
+
+@keyframes slideIn {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media(max-width:768px){
+  table, th, td { font-size: 14px; }
+  .cart-img { width: 60px; height: 60px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>My Cart</h2>
+
+  <table id="cartTable">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Cart items inserted here -->
+    </tbody>
+  </table>
+
+  <div class="summary" id="totalAmount">Total: $0.00</div>
+
+  <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+  <button class="home-btn" onclick="goHome()">🏠 Back to Home</button>
+</div>
+
+<script>
+// Sample cart items (replace with localStorage in real app)
+let cart = [
+  { id: 1, name: "Premium Sneakers", price: 89.99, qty: 2, img: "https://www.campusshoes.com/cdn/shop/files/OG-30_22G-1249_BLU.BELL_WHT_7.webp?v=1758277054" },
+  { id: 2, name: "Casual T-Shirt", price: 29.99, qty: 1, img: "https://nobero.com/cdn/shop/files/WhatsAppImage2024-05-28at3.25.45PM_9998f9b9-0b79-4b87-817a-e11389282390.jpg?v=1770099373" },
+  { id: 3, name: "Wireless Headphones", price: 59.99, qty: 1, img: "https://www.beatsbydre.com/content/dam/beats/web/product/headphones/solo4-wireless/pdp/product-carousel/cloud-pink/pink-01-solo4.jpg" }
+];
+
+function renderCart() {
+  const tbody = document.querySelector("#cartTable tbody");
+  tbody.innerHTML = "";
+  let total = 0;
+
+  cart.forEach((item, index) => {
+    const subtotal = (item.price * item.qty).toFixed(2);
+    total += parseFloat(subtotal);
+
+    const tr = document.createElement("tr");
+    tr.style.animationDelay = `${index * 0.1}s`; // staggered slide-in animation
+    tr.innerHTML = `
+      <td>
+        <img class="cart-img" src="${item.img}" alt="${item.name}"> ${item.name}
+      </td>
+      <td>$${item.price.toFixed(2)}</td>
+      <td><input type="number" min="1" class="qty-input" value="${item.qty}" onchange="updateQty(${index}, this.value)"></td>
+      <td>$${subtotal}</td>
+      <td><button class="remove-btn" onclick="removeItem(${index})">Remove</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Animate total change
+  const totalDiv = document.getElementById("totalAmount");
+  totalDiv.style.opacity = "0";
+  setTimeout(()=> {
+    totalDiv.innerText = `Total: $${total.toFixed(2)}`;
+    totalDiv.style.opacity = "1";
+  }, 200);
+}
+
+function updateQty(index, qty) {
+  qty = parseInt(qty);
+  if (qty < 1) qty = 1;
+  cart[index].qty = qty;
+  renderCart();
+}
+
+function removeItem(index) {
+  // Animate removal
+  const rows = document.querySelectorAll("#cartTable tbody tr");
+  rows[index].style.transform = "translateX(50px)";
+  rows[index].style.opacity = "0";
+  setTimeout(() => {
+    cart.splice(index,1);
+    renderCart();
+  }, 300);
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    alert("Your cart is empty.");
+    return;
+  }
+  alert("Proceeding to payment...");
+  window.location.href = "payment.html"; 
+}
+
+function goHome() {
+  window.location.href = "index.html";
+}
+
+// Initial render
+renderCart();
+</script>
+
+</body>
+</html>

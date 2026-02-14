@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f4f4;
+}
+.container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+th {
+  background: #667eea;
+  color: white;
+}
+.status {
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+.status.pending { background: orange; }
+.status.shipped { background: #007bff; }
+.status.delivered { background: green; }
+.status.cancelled { background: red; }
+.home-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.home-btn:hover {
+  background: #5a67d8;
+}
+@media(max-width:768px){
+  table, th, td {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>My Orders</h2>
+  <table id="ordersTable">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Orders will be added here dynamically -->
+    </tbody>
+  </table>
+
+  <button class="home-btn" onclick="goHome()">🏠 Back to Home</button>
+  
+</div>
+
+<script>
+// Demo order data
+const orders = [
+  { id: '1001', product: 'Premium Sneakers', qty: 2, price: '₹2000', status: 'pending' },
+  { id: '1002', product: 'Casual T-Shirt', qty: 1, price: '₹500', status: 'shipped' },
+  { id: '1003', product: 'Wireless Headphones', qty: 1, price: '₹1999', status: 'delivered' },
+  { id: '1004', product: 'Backpack', qty: 1, price: '₹699', status: 'cancelled' }
+];
+
+// Function to render orders
+function renderOrders() {
+  const tbody = document.querySelector("#ordersTable tbody");
+  tbody.innerHTML = "";
+  orders.forEach(order => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${order.id}</td>
+      <td>${order.product}</td>
+      <td>${order.qty}</td>
+      <td>${order.price}</td>
+      <td><span class="status ${order.status}">${order.status.charAt(0).toUpperCase() + order.status.slice(1)}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// Go back to home page
+function goHome() {
+  window.location.href = "index.html"; // Change if your home page file is different
+}
+
+renderOrders();
+</script>
+
+</body>
+</html>

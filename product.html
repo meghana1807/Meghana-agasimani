@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products - My Store</title>
+</head>
+<body>
+
+    <h1>Our Products</h1>
+
+    <nav>
+        <a href="index.html">Home</a> |<br>
+        <a href="My order.html">My order</a>br
+    </nav>
+    <section class="Product"></section>
+    <div class="Product-container">
+      
+   
+          
+
+          <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Page</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f5f5f5;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.product-images {
+  flex: 1;
+  min-width: 300px;
+}
+
+.product-images img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.thumbnail-container {
+  display: flex;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+.thumbnail-container img {
+  width: 70px;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 2px solid transparent;
+}
+
+.thumbnail-container img:hover {
+  border-color: #000;
+}
+
+.product-details {
+  flex: 1;
+  min-width: 300px;
+  padding: 20px;
+}
+
+.price {
+  font-size: 24px;
+  color: #e63946;
+  margin: 10px 0;
+}
+
+.rating {
+  color: #ffb703;
+  margin-bottom: 15px;
+}
+
+.size-options button {
+  padding: 8px 15px;
+  margin: 5px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.size-options button.active {
+  background: #000;
+  color: #fff;
+}
+
+
+.quantity {
+  display: flex;
+  align-items: center;
+  margin: 15px 0;
+}
+
+.quantity button {
+  padding: 5px 12px;
+  font-size: 18px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+
+.quantity span {
+  padding: 0 15px;
+}
+
+.add-cart {
+  padding: 12px 25px;
+  background: #000;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.add-cart:hover {
+  background: #333;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  
+  <div class="product-images">
+    <img id="mainImage" src="https://via.placeholder.com/500" alt="Product">
+    <div class="thumbnail-container">
+      <img src="https://assets.ajio.com/medias/sys_master/root/20241002/Ae3a/66fc4fedf9b8ef490b8bff1d/-1117Wx1400H-700524197-blue-MODEL.jpg" onclick="changeImage(this)">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuZNgRWNxk9khydK7Dp-YReu0V2CuqdESuWA&s" onclick="changeImage(this)">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkFriWhAAgsPesRJTrlqG0TnpQ9ohmNAL4-A&s" onclick="changeImage(this)">
+      <img src="https://www.campusshoes.com/cdn/shop/files/OG-30_22G-1249_BLU.BELL_WHT_7.webp?v=1758277054" onclick="changeImage(this)">
+      <img src="https://fausto.in/cdn/shop/files/FSTSNK-12GREY_MoodShot_1_400x.jpg?v=1716974357" onclick="changeImage(this)">
+     
+      
+    </div>
+  </div>
+
+  <div class="product-details">
+    <h2>Premium Sneakers</h2>
+    <div class="rating">★★★★★ (4.8)</div>
+    <div class="price">₹2000</div>
+    <p>Comfortable and stylish sneakers perfect for everyday wear.</p>
+
+    <div class="size-options">
+      <strong>Size:</strong><br>
+      <button onclick="selectSize(this)">7</button>
+      <button onclick="selectSize(this)">8</button>
+      <button onclick="selectSize(this)">9</button>
+      <button onclick="selectSize(this)">10</button>
+    </div>
+
+    <div class="quantity">
+      <button onclick="changeQty(-1)">-</button>
+      <span id="qty">1</span>
+      <button onclick="changeQty(1)">+</button>
+    </div>
+
+    <button class="add-cart" onclick="addToCart()">Add to Cart</button><br><br>
+   
+  </div>
+
+</div>
+
+
+<script>
+function changeImage(element) {
+  document.getElementById("mainImage").src = element.src;
+}
+
+function selectSize(button) {
+  document.querySelectorAll(".size-options button")
+    .forEach(btn => btn.classList.remove("active"));
+  button.classList.add("active");
+}
+
+let quantity = 1;
+
+function changeQty(amount) {
+  quantity += amount;
+  if (quantity < 1) quantity = 1;
+  document.getElementById("qty").innerText = quantity;
+}
+
+function addToCart() {
+  const selectedSize = document.querySelector(".size-options button.active");
+  if (!selectedSize) {
+    alert("Please select a size.");
+    return;
+  }
+  alert(`Added to cart:\nSize: ${selectedSize.innerText}\nQuantity: ${quantity}`);
+}
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
